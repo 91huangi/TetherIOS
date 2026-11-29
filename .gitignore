@@ -1,0 +1,68 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode build artifacts
+build/
+DerivedData/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+
+# Xcode user-specific settings
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# Code coverage
+*.gcno
+*.gcda
+*.profraw
+*.profdata
+*.xcresult
+
+# Apple signing and provisioning
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.cer
+
+# Private cryptographic material
+*.pem
+*.key
+*.keystore
+
+# Environment and private configuration
+.env
+.env.*
+!.env.example
+Secrets.swift
+Secrets.xcconfig
+Local.xcconfig
+
+# Tether private test data
+PrivateTestData/
+LocalTestData/
+PairingExports/
+MessageExports/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.swp
+*~
