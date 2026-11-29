@@ -366,6 +366,16 @@ Its current BIP340 signing implementation is unaudited and is not constant-time.
 
 Until independently validated, Tether should be considered experimental security software and should not be relied upon as the sole means of protecting high-risk or mission-critical information.
 
+## License
+
+Tether is open-source software released under the MIT License.
+
+Anyone is free to inspect, use, modify, and distribute the software in accordance with the license terms.
+
+Security should not depend on the secrecy of its implementation.
+
+See [LICENSE](LICENSE) for details.
+
 ---
 
-**Tether.**
+**Tether - Control who you trust**
