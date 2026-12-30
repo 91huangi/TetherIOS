@@ -1,269 +1,89 @@
-# Tether
+# Tether for iOS • Universal Links and Messages
 
-**Control who you trust.**
+**Start with [Hosting/SETUP.md](Hosting/SETUP.md)** to activate tappable links and rich previews at tethermessenger.io. Test immediately by copying a link into Open Tether link on the other paired phone.
 
-Tether is an accountless, end-to-end encrypted messaging application built around trusted human relationships rather than online identities.
+This build keeps the supplied v3 pairings and multiword answers. It replaces Nostr publishing and polling with encrypted links sent through the system Messages composer. Update both phones. Prior relay messages are not imported. No new account or message server is required.
 
-Instead of registering an account, creating a password, or trusting a centralized messaging provider, two people establish a Tether through a private pairing process and authenticate using shared experiences.
+## Simulator to iPhone
 
-Tether is designed for conversations that should remain between the people having them.
+Keep the existing pairing. Run this build on both devices with the same app identity as before.
 
-## Philosophy
+1. In Simulator, open the paired conversation, enter a short test message and tap the QR icon beside the draft.
+2. On iPhone, select **Open Tether link → Scan message QR**, scan the simulator screen and tap **Open message**. This path works without Messages, a shared clipboard or a configured domain.
+3. For a separate clipboard test, use the chain icon. The copied text should begin with `https://tethermessenger.io/m#`. If you see `bplist00`, discard that copy and use the message QR. The app accepts a single percent-encoded URL pasted manually and rejects binary clipboard archives.
 
-Tether is built on three core tenets.
+The message QR contains only the encrypted URL. Keep the separate pairing QR private. Displaying a QR leaves Sent unchanged. Copying a message link adds a Link Copied entry.
 
-### 1. Keep the Trust Boundary with the User
-The further sensitive information moves beyond a user's control, the more trust they must place in others. Traditional messaging platforms rely on centralized systems to manage accounts, identities, and credentials, shifting trust to a third party.
+## Using Messages
 
-Tether keeps authentication material within the relationship: cryptographic keys on paired devices and shared experiences in the minds of the people communicating.
+- Open a Tether, type up to 256 UTF-8 bytes and tap Messages. A short invitation and a single HTTPS link are prefilled. Select the correct recipient in the composer. iOS and the carrier select the available transport. The app cannot force or report RCS.
+- **Default** combines both directions, newest first. Received messages use the sender’s creation time, even when imported later. Outgoing messages use the local copy or submission time. If device clocks differ, the order can differ between devices.
+- **Received** filters the timeline to incoming messages. **Sent** shows outgoing messages. Deleting a row removes it from all views on this device.
+- **Link Copied** records each tap on the encrypted link button. It does not indicate that the link was shared. Copying the pairing setup does not add a message.
+- **Submitted to Messages** records the original encrypted packet when the system reports a send, which can include queued messages. The composer allows edits. The app cannot verify final edits, recipients or delivery. Canceled and failed submissions add no entry.
+- Tap an incoming link to open the matching contact. Locked sessions stage the encrypted packet locally until both layers verify. The contact name comes from the local pairing. The creation timestamp comes from the sending phone and depends on its clock. The separate import time is local. Neither field identifies the carrier account that sent or forwarded the text.
+- Messages may replace the link with a generic branded preview using the provided page metadata. Actual rendering depends on the client and settings. The fallback page contains no scripts and never requests an answer or key.
+- Swipe a message to delete it locally. Identical links remain suppressed after local deletion. Deleting an entire Tether removes its mailbox and duplicate history. Device lock and session expiry hide content. Encrypted history persists between sessions on this device.
 
-### 2. Remain Transport Agnostic
+## Pairing in this version
 
-Security should be independent of transportation. Tether treats every communication channel as untrusted, handling authentication and encryption at the endpoints. Nostr is the current transport implementation, not a fundamental dependency.
+1. Update both phones. Create a new Tether on one phone and enter the partner’s local nickname.
+2. Enter each question and its answer once. Answers appear as visible text during setup, pairing and unlock. Check the spelling before saving. Capitalization does not matter. Mark everyone on either side who might know it. Select **Tether Partner Only** to clear and disable the five other choices. Tap it again to re-enable them.
+3. Add more Q&A pairs until strength shows **Strong** and no outside circle is marked for every credited answer. Expand earlier questions to revise a selection. Every question needs a valid answer and an explicit selection.
+4. Save and reveal the QR in person. The partner selects **Create Tether from QR Code**, scans, checks the prompts and circles, and enters the answers. Both phones must pass the same checks. A scan alone does not verify matching answers. The creating phone does not receive a remote pairing acknowledgement.
+5. Open the Tether using device authentication and your answers. Each device has its own session clock. The default is one hour. Settings also offer five minutes, 30 minutes and 12 hours.
 
-### 3. Layered Protection
+Pre-v3 contacts remain visible with **Pair again** and their original questions. This version does not send, receive or decrypt older packets. Old QR codes cannot create v3 pairings. Finish any existing conversation before upgrading. Recreate the Tether once, then have the other person scan it. Remove an old contact only when ready.
 
-Trust a shared experience over a device. Trust a device over the carrier.
+## Two independent checks
 
-Carriers can be compromised, and devices can be stolen. Tether combines shared human experiences with device-held cryptographic secrets so that compromising the transport or possessing a paired device alone should not be sufficient to impersonate someone.
+| Check | Passing rule |
+| --- | --- |
+| Strength | Weak below 80 estimated bits. Strong at or above 80. |
+| Circles | The intersection of the selected outside circles across credited answers must be empty. |
 
-No single layer should be the sole foundation of trust.
+For example, mark **Significant Others** on the drinks question and **Coworkers** on the repository question. The circle check passes if those are the only selections. With contributions of 8 and 12 bits, the combined score is still Weak at 20. More questions must supply the remaining 60 estimated bits. If both answers include Significant Others, that circle remains unresolved.
 
-## Features
+For each normalized answer, the calculator sums count × log₂(length / count) across distinct Unicode scalars. It discounts common patterns, strips predictable trailing digits or symbols on words for scoring, collapses repeated blocks, ignores repeated answer signatures and checks for hints in the question. The total uses unrounded contributions and displays whole bits rounded down. A zero-credit answer cannot clear a circle. The actual key derivation still uses each complete normalized answer.
 
-- Accountless messaging
-- End-to-end encryption
-- Private QR code pairing
-- Shared memory authentication
-- Face ID and device authentication
-- Configurable authenticated sessions
-- Hybrid post-quantum encryption
-- Decentralized message transport
-- Encrypted in-memory message cache
-- Automatic session expiration
-- Manual session termination
-- Replay protection
-- Relay message expiration and deletion requests
-- Native iOS interface
+This is a text heuristic. It cannot measure the actual probability of guessing a memory. Strong does not certify 80 bits of security. The circle rule depends on honest selections and does not cover people combining knowledge across circles.
 
-## How It Works
+Questions have a 120-byte limit. Answers are trimmed, uppercased and normalized to NFC, with a 128-byte limit after normalization with internal spaces preserved. The pairing QR holds at most 2,000 bytes. Shorten prompts if the setup exceeds that size.
 
-### 1. Create a Tether
+## Message format and storage
 
-Create a relationship with someone you trust.
+- Pairing creates a fresh random 32-byte device key per Tether. Both phones store it in device-only Keychain records. The compact QR includes the relationship ID, key, ordered questions, circle masks, version and verifier. Keep it private. It contains neither the answers nor their scores.
+- The inner encryption root uses Argon2id with 64 MiB, three iterations, four lanes, a 16-byte relationship-specific salt and a 32-byte result. Inputs are the ordered normalized answers, each with a one-byte length. A keyed verifier binds the device key, relationship ID, question order, prompts and circle choices.
+- Each layer uses AES-256-GCM with its own random nonce. HKDF-SHA256 derives separate 32-byte message keys using independent random 16-byte salts. The inner root comes from the answers. The outer root is the device key. Both layers are bound to the relationship and wire format. The inner layer also binds the encrypted sender marker and timestamp.
+- Link v1 carries a version byte and two binary authenticated boxes encoded once in unpadded Base64URL. The 105 bytes of overhead include a random local eight-byte marker per Tether and an eight-byte timestamp. The URL runs to 511 ASCII characters at the message limit. Sender and time metadata stay inside the outer box.
+- The receiving app tries the outer layer against local pairings. No public identifier is needed. Replays are suppressed using a local digest. The sender marker detects links created on this installation. Both partners share symmetric keys and neither can prove authorship to third parties.
+- A separate device-derived key protects the entire mailbox, including timestamps, pending packets and deletion digests. The app uses iOS complete file protection, atomic writes and backup exclusion. Bodies remain double encrypted inside the archive. No plaintext drafts are written to disk by Tether.
+- The device key is static. This version has no forward secrecy. A later compromise of both factors can expose recorded packets. Possession of the QR or complete pairing record permits offline verification of answer guesses. A session timer controls local access and cannot undo an earlier disclosure.
 
-Choose shared questions and establish answers based on knowledge or experiences that both participants know.
+## Source map
 
-These answers become part of the relationship's cryptographic authentication material.
+| File | Responsibility |
+| --- | --- |
+| Tether/AnswerPolicy.swift | Normalization, scoring, circle rules and readiness |
+| Tether/RelationshipSetup.swift | Live progress, question editor and enrollment |
+| Tether/TetherProtocol.swift | QR record, credential checks and prior envelope helpers |
+| Tether/RootView.swift | Keychain, session lifecycle, QR exchange, link routing and mailbox UI |
+| Tether/MessageLink.swift | Strict HTTPS parser and compact authenticated messages |
+| Tether/MessagesComposer.swift | Native Messages sheet and single-use result callback |
+| Tether/Mailbox.swift | Local encrypted storage, duplicate suppression and folder transitions |
+| TetherTests/UniversalLinkTests.swift | Link parsing, callback outcomes, encrypted persistence, legacy archives and timeline filtering |
+| TetherTests/AnswerPolicyTests.swift | Boundary, independence, pairing and encryption tests |
+| TetherTests/MessageEnvelopeTests.swift | Session duration, legacy records and malformed message tests |
 
-### 2. Pair Your Devices
+## Verification on iOS
 
-Tether generates a private pairing QR code containing the information necessary to establish the relationship on another device.
+Run the TetherTests target with Product → Test. For a manual boundary check, use ten distinct sample prompts such as “Shared memory 1?” through “Shared memory 10?” and the following test-only answers in order.
 
-The other participant scans the QR code and saves the Tether.
+`HOLM CRAB TUSK FINE VOTE GLOW EPIC MILK DUCK JUMP`
 
-Pairing should occur privately, preferably in person. The pairing QR code contains sensitive cryptographic material and should not be distributed publicly.
+Each contributes eight bits. Mark the first answer Significant Others and the rest Coworkers. Changing JUMP to COCOA should display 79 and block pairing. Restoring JUMP gives 80. Adding Coworkers to the first answer should leave Strong visible but block pairing until that overlap is resolved. Never use these public samples for a real Tether.
 
-### 3. Open a Tether
-
-To open a conversation, authenticate using:
-
-- Shared memory answers
-- Device-level authentication, such as Face ID or a device passcode
-- Cryptographic material associated with the paired relationship
-
-Successful authentication establishes a local, time-limited session.
-
-### 4. Communicate
-
-Once a Tether is open, participants can exchange encrypted messages through decentralized Nostr relays.
-
-Messages are encrypted before leaving the device and decrypted locally within an authenticated session.
-
-Participants do not need to maintain a direct network connection with each other.
-
-### 5. Close a Tether
-
-A Tether can be closed manually or automatically when its session expires.
-
-Closing a Tether discards the local session key and message cache. Opening it again requires reauthentication.
-
-## Session Management
-
-Each relationship has a configurable session duration:
-
-| Duration | Intended use |
-|---|---|
-| 5 minutes | Quick, sensitive exchanges |
-| 30 minutes | Short private conversations |
-| 1 hour | Extended conversations |
-| 12 hours | Ongoing communication |
-
-Session durations represent the total authenticated session lifetime rather than an inactivity timeout.
-
-Changing a relationship's session duration takes effect during its next session.
-
-## Architecture
-
-Tether separates relationship authentication, cryptographic protection, message transport, and local session management.
-
-```text
-+-----------------+             +-----------------+
-|    Device A     |             |    Device B     |
-|                 |             |                 |
-| Shared Memories |             | Shared Memories |
-| Device Auth     |             | Device Auth     |
-| Local Keychain  |             | Local Keychain  |
-| Session Keys    |             | Session Keys    |
-| Encryption      |             | Decryption      |
-+--------+--------+             +--------+--------+
-         |                               |
-         |      Encrypted Messages       |
-         |                               |
-         v                               v
-+-------------------------------------------------+
-|                                                 |
-|              Public Nostr Relays                |
-|                                                 |
-|        Encrypted Packets and Public Prekeys      |
-|                                                 |
-+-------------------------------------------------+
-```
-
-Tether does not require:
-
-- A Tether account
-- A centralized Tether backend
-- An email address
-- A phone number
-- A centralized identity provider
-- A cloud-hosted relationship database
-
-Public Nostr relays provide message transport without requiring access to plaintext conversations or shared memory answers.
-
-## Cryptographic Design
-
-Tether combines established cryptographic primitives with relationship-specific authentication.
-
-| Component | Technology |
-|---|---|
-| Password-based key derivation | Argon2id |
-| Cryptographic key derivation | HKDF |
-| Authenticated encryption | AES-GCM |
-| Classical key agreement | X25519 |
-| Post-quantum key encapsulation | ML-KEM-1024 |
-| Hashing | SHA-256 |
-| Packet authentication | HMAC |
-| Relay event signatures | Schnorr / BIP340 |
-| Persistent secret storage | iOS Keychain |
-| Device authentication | Apple LocalAuthentication |
-
-### Relationship Authentication
-
-Each Tether contains relationship-specific cryptographic material established during pairing.
-
-Shared memory answers are processed using Argon2id to derive authentication and encryption material.
-
-The answers themselves are not persistently stored by Tether.
-
-The security of shared memory authentication depends on the unpredictability of the selected answers and the protection of relationship secrets.
-
-### Hybrid Encryption
-
-Tether combines X25519 and ML-KEM-1024 through a hybrid encryption mechanism using one-use recipient prekeys.
-
-This design incorporates both classical and post-quantum cryptographic primitives to reduce reliance on a single key establishment algorithm.
-
-Hybrid encryption alone does not guarantee post-quantum security or forward secrecy across the entire protocol.
-
-### Message Authentication
-
-Encrypted message envelopes use authenticated encryption to protect message confidentiality and integrity.
-
-Transport packets are additionally authenticated using relationship-specific cryptographic material.
-
-Replay protection helps prevent previously processed messages from being accepted again.
-
-## Message Transport
-
-Tether uses the Nostr protocol as a decentralized message transport layer.
-
-The current implementation communicates with the following public relays:
-
-- `wss://relay.damus.io`
-- `wss://nos.lol`
-- `wss://relay.primal.net`
-
-Relays transport encrypted packets and public cryptographic prekeys.
-
-They are not trusted with plaintext messages or shared memory answers.
-
-Tether publishes recipient prekeys during foreground synchronization. Conversations also support manual synchronization.
-
-Relay acceptance does not guarantee recipient delivery.
-
-### Message Retention
-
-Tether requests a 24-hour expiration period for relay events and issues signed deletion requests following authenticated receipt and session termination.
-
-Relay operators may ignore expiration and deletion requests. Tether therefore does not guarantee permanent deletion of encrypted messages from external infrastructure.
-
-## Data Storage
-
-Tether minimizes persistent local data.
-
-| Data | Storage |
-|---|---|
-| Relationship metadata | Device-only Keychain |
-| Device pairing key | Device-only Keychain |
-| One-time message decryption keys | Device-only Keychain |
-| Active session keys | Application memory (RAM) |
-| Active conversation cache | Encrypted application memory (RAM) |
-| Replay protection digests | Local device storage |
-| Session preferences | Local device storage |
-| Encrypted transport packets | Public Nostr relays |
-| Shared memory answers | Not persistently stored |
-
-Tether does not intentionally maintain a permanent plaintext conversation history.
-
-Session termination discards the active conversation cache and its associated session key. Swift and the underlying operating system do not guarantee complete memory zeroization.
-
-## Threat Model
-
-Tether is designed to reduce exposure to:
-
-- Centralized messaging database breaches
-- Interception of network traffic
-- Unauthorized access to encrypted relay messages
-- Message tampering
-- Message replay attacks
-- Casual unauthorized access to local conversations
-- Long-term accumulation of local message histories
-- Future quantum threats against classical key establishment
-
-Tether does not guarantee protection against:
-
-- Compromised or malicious operating systems
-- Malware running on an authenticated device
-- Screenshots or messages copied by recipients
-- Compromised pairing QR codes
-- Weak or publicly discoverable shared memory answers
-- Offline guessing following compromise of sufficient relationship material
-- Traffic analysis and network metadata correlation
-- Malicious or unavailable relay operators
-- Undiscovered cryptographic implementation vulnerabilities
-
-Tether is designed to minimize trust in messaging infrastructure, not eliminate every form of trust.
-
-## Privacy
-
-Tether does not operate its own centralized infrastructure for collecting user accounts, contacts, or conversation histories.
-
-However, decentralized transport does not imply anonymity.
-
-Public relay operators may observe network addresses, event timestamps, public keys, encrypted packet sizes, and other transport metadata.
-
-Users should not assume that the existence of a relationship or communication between devices is completely unobservable.
+Check QR scanning on two phones, try different capitalization, send messages in both directions, then close and reopen a session. Confirm an incorrect answer does not unlock it. Confirm backgrounding clears unfinished answers.
 
 ## Getting Started
 
@@ -296,73 +116,14 @@ Tether uses Apple's native frameworks wherever possible.
 - **LocalAuthentication** — Device authentication
 - **AVFoundation** — QR code scanning
 - **CoreImage** — QR code generation
-- **JavaScriptCore** — Nostr event signing implementation
-- **SwiftArgon2** — Argon2id key derivation
-
-External Swift package:
-
-https://github.com/mimiclone/argon2-swift
-
-## Project Structure
-
-```text
-TetherIOS/
-├── Tether/
-│   ├── TetherApp.swift
-│   ├── RootView.swift
-│   ├── TetherTheme.swift
-│   ├── QRCodeView.swift
-│   ├── QRScannerView.swift
-│   ├── Base64URL.swift
-│   └── Info.plist
-├── TetherTests/
-│   └── MessageEnvelopeTests.swift
-├── Assets.xcassets/
-├── Tether.xcodeproj/
-└── README.md
-```
-
-## Testing
-
-Run the `TetherTests` target through Xcode.
-
-Integration testing should include:
-
-- Relationship creation and deletion
-- QR code generation and pairing
-- Incorrect shared memory answers
-- Device authentication failures
-- Session expiration and termination
-- Hybrid prekey publication
-- Encrypted message delivery
-- Message tampering and replay rejection
-- Relay connectivity failures
-- Message expiration and deletion requests
-- Application restart behavior
-
-## Development Status
-
-Tether is under active development.
-
-The current implementation provides a foundation for accountless, relationship-based encrypted messaging.
-
-Future development priorities include:
-
-- Independent cryptographic security auditing
-- Formal protocol specification
-- Stronger protection against offline guessing
-- Improved message delivery reliability
-- Reduced transport metadata exposure
-- Improved cryptographic key lifecycle management
-- Modular application architecture
-- Expanded automated testing
-- Cross-platform interoperability
+- **MessageUI** — System message composition and submission result
+- **SwiftArgon2** — Argon2id key derivation with [argon2-swift](https://github.com/mimiclone/argon2-swift)
 
 ## Security Notice
 
 Tether has not undergone an independent security audit.
 
-Its current BIP340 signing implementation is unaudited and is not constant-time. Its cryptographic protocol, authentication model, key management, and transport mechanisms require further review before production use.
+Its cryptographic protocol, authentication model, key management and local storage require review before production use.
 
 Until independently validated, Tether should be considered experimental security software and should not be relied upon as the sole means of protecting high-risk or mission-critical information.
 
@@ -375,7 +136,3 @@ Anyone is free to inspect, use, modify, and distribute the software in accordanc
 Security should not depend on the secrecy of its implementation.
 
 See [LICENSE](LICENSE) for details.
-
----
-
-**Tether - Control who you trust**

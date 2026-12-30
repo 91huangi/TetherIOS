@@ -28,27 +28,6 @@ struct RelationshipSessionTests {
         #expect(!sessions.isActive(id))
     }
 
-    @Test func sessionCredentialRoundTrip() async throws {
-        let questions = [
-            MemoryQuestion(circle: .family, prompt: "Sample family"),
-            MemoryQuestion(circle: .adult, prompt: "Sample friend"),
-            MemoryQuestion(circle: nil, prompt: "Sample memory")
-        ]
-        var relationship = Relationship(name: "Bob", circles: [.family, .adult],
-            questions: questions, sharedSecret: SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) })
-        let answers = Dictionary(uniqueKeysWithValues: zip(questions.map(\.id), ["ONE", "TWO", "THREE"]))
-        let first = try await MessageEnvelope.sessionKey(relationship: relationship, answers: answers)
-        relationship.sessionVerifier = MessageEnvelope.verifier(first)
-        let second = try await MessageEnvelope.sessionKey(relationship: relationship, answers: answers)
-        #expect(MessageEnvelope.matchesVerifier(second, relationship: relationship))
-        let link = try MessageEnvelope.sealSession("Sample", relationship: relationship, root: first)
-        let decoded = try MessageEnvelope.openSession(link, relationship: relationship, root: second)
-        #expect(decoded == "Sample")
-        var wrong = answers
-        wrong[questions[0].id] = "WRONG"
-        let wrongKey = try await MessageEnvelope.sessionKey(relationship: relationship, answers: wrong)
-        #expect(!MessageEnvelope.matchesVerifier(wrongKey, relationship: relationship))
-    }
 }
 
 @Suite("Local contact settings")
@@ -59,7 +38,9 @@ struct PartnerContactTests {
         """
         let relationship = try JSONDecoder().decode(Relationship.self, from: Data(old.utf8))
         #expect(relationship.name == "Sample")
-        #expect(!String(decoding: try relationship.pairingData(), as: UTF8.self).contains("phoneNumber"))
+        #expect(!relationship.isCurrent)
+        #expect(throws: (any Error).self) { try relationship.pairingData() }
+        #expect(!String(decoding: try JSONEncoder().encode(relationship), as: UTF8.self).contains("phoneNumber"))
     }
 
     @MainActor @Test func durationAppliesToNextSession() throws {

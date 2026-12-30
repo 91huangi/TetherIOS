@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5TQT4KPRU7.org.tether.app"],
+        "components": [
+          { "/": "/m", "comment": "Open encrypted Tether messages." }
+        ]
+      }
+    ]
+  }
+}

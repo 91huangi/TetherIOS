@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Private message · Tether</title>
+<meta name="description" content="Open your private message on the device you paired with Tether.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tether">
+<meta property="og:title" content="A private message for you">
+<meta property="og:description" content="Open in Tether on your paired device.">
+<meta property="og:image" content="https://tethermessenger.io/tether-message.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="The Tether interlocking links">
+<link rel="icon" href="/tether-message.png">
+<style>
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 95% 0%,#30205c,transparent 60%),radial-gradient(ellipse at 0 100%,#083975,transparent 56%),#070f23;min-height:100svh;margin:0;color:#f4f7ff;display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:26px}
+main{max-width:415px;width:100%}
+header{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:650;letter-spacing:-.7px}
+img{width:60px;height:60px}
+h1{font-size:clamp(32px,7vw,46px);letter-spacing:-1.5px;line-height:1.07;margin:28px 0 16px;text-wrap:balance}
+p,li{line-height:1.52;font-size:16px;color:#c8d2eb}
+ol{list-style:none;counter-reset:steps;padding:6px 18px;margin:26px 0 20px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:20px}
+li{counter-increment:steps;position:relative;padding:16px 0 16px 40px}
+li+li{border-top:1px solid #ffffff1f}
+li:before{content:counter(steps);font-weight:600;font-size:14px;background:#cee6ff;color:#09254e;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;position:absolute;left:0;top:16px}
+strong{color:white}
+small{display:block;color:#9eafcd;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/tether-message.png" alt="">Tether</header>
+<h1>A private message for you</h1>
+<p>Only the Tether app on a paired device can open this message. If the link opened in your browser, try these steps.</p>
+<ol>
+<li>Return to the original message. Press and hold the link, then choose <strong>Copy</strong>.</li>
+<li>Open Tether on your paired phone and tap <strong>Open Tether link</strong>.</li>
+<li>Paste the link and tap <strong>Open message</strong>. Unlock your Tether if prompted.</li>
+</ol>
+<small>Keep the link private. This page will never ask for your answers or pairing QR code.</small>
+</main>
+</body>
+</html>

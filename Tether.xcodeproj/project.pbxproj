@@ -14,6 +14,12 @@
 		1A4897C330BB516F00564B42 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A4897C230BB516F00564B42 /* QRScannerView.swift */; };
 		A00000000000000000000001 /* TetherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* TetherApp.swift */; };
 		A0000000000000000000000B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000B /* RootView.swift */; };
+		A00000000000000000000015 /* MessagesComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000015 /* MessagesComposer.swift */; };
+		A00000000000000000000014 /* Mailbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000014 /* Mailbox.swift */; };
+		A00000000000000000000013 /* MessageLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* MessageLink.swift */; };
+		A00000000000000000000012 /* RelationshipSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* RelationshipSetup.swift */; };
+		A00000000000000000000011 /* TetherProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* TetherProtocol.swift */; };
+		A00000000000000000000010 /* AnswerPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000010 /* AnswerPolicy.swift */; };
 		A0000000000000000000000F /* SwiftArgon2 in Frameworks */ = {isa = PBXBuildFile; productRef = D00000000000000000000002 /* SwiftArgon2 */; };
 /* End PBXBuildFile section */
 
@@ -50,7 +56,14 @@
 		B00000000000000000000000 /* Tether.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tether.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B00000000000000000000001 /* TetherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TetherApp.swift; sourceTree = "<group>"; };
 		B0000000000000000000000B /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B00000000000000000000015 /* MessagesComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesComposer.swift; sourceTree = "<group>"; };
+		B00000000000000000000014 /* Mailbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mailbox.swift; sourceTree = "<group>"; };
+		B00000000000000000000013 /* MessageLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageLink.swift; sourceTree = "<group>"; };
+		B00000000000000000000012 /* RelationshipSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelationshipSetup.swift; sourceTree = "<group>"; };
+		B00000000000000000000011 /* TetherProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TetherProtocol.swift; sourceTree = "<group>"; };
+		B00000000000000000000010 /* AnswerPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerPolicy.swift; sourceTree = "<group>"; };
 		B0000000000000000000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B00000000000000000000016 /* Tether.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tether.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -91,7 +104,14 @@
 			children = (
 				B00000000000000000000001 /* TetherApp.swift */,
 				B0000000000000000000000B /* RootView.swift */,
+				B00000000000000000000015 /* MessagesComposer.swift */,
+				B00000000000000000000014 /* Mailbox.swift */,
+				B00000000000000000000013 /* MessageLink.swift */,
+				B00000000000000000000012 /* RelationshipSetup.swift */,
+				B00000000000000000000011 /* TetherProtocol.swift */,
+				B00000000000000000000010 /* AnswerPolicy.swift */,
 				B0000000000000000000000F /* Info.plist */,
+				B00000000000000000000016 /* Tether.entitlements */,
 				1A45536B30538E8F006D4A50 /* TetherTheme.swift */,
 				1A0964DF3058DEEA00F6188F /* Base64URL.swift */,
 				1A4897C030BB516400564B42 /* QRCodeView.swift */,
@@ -232,6 +252,12 @@
 				1A4897C130BB516400564B42 /* QRCodeView.swift in Sources */,
 				1A4897C330BB516F00564B42 /* QRScannerView.swift in Sources */,
 				A0000000000000000000000B /* RootView.swift in Sources */,
+				A00000000000000000000015 /* MessagesComposer.swift in Sources */,
+				A00000000000000000000014 /* Mailbox.swift in Sources */,
+				A00000000000000000000013 /* MessageLink.swift in Sources */,
+				A00000000000000000000012 /* RelationshipSetup.swift in Sources */,
+				A00000000000000000000011 /* TetherProtocol.swift in Sources */,
+				A00000000000000000000010 /* AnswerPolicy.swift in Sources */,
 				1A0964E03058DEEA00F6188F /* Base64URL.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -422,6 +448,7 @@
 				DEVELOPMENT_TEAM = 5TQT4KPRU7;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = NO;
+				CODE_SIGN_ENTITLEMENTS = Tether/Tether.entitlements;
 				INFOPLIST_FILE = Tether/Info.plist;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = org.tether.app;
@@ -443,6 +470,7 @@
 				DEVELOPMENT_TEAM = 5TQT4KPRU7;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = NO;
+				CODE_SIGN_ENTITLEMENTS = Tether/Tether.entitlements;
 				INFOPLIST_FILE = Tether/Info.plist;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = org.tether.app;

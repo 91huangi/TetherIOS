@@ -23,7 +23,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Tether uses Camera to scan a QR code and quickly create a secure tether.</string>
+	<string>Tether uses the camera to scan pairing codes and encrypted message links.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Tether uses Face ID to protect access to your locally stored tether configuration.</string>
 	<key>UILaunchScreen</key>
